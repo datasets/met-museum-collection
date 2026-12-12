@@ -1,0 +1,5 @@
+# Provenance
+
+- Source: `MetObjects.csv` from https://github.com/metmuseum/openaccess (Git LFS), commit `183c7833db6b66300c20ea1c7768abe02540ec66` ("Open Access csv", 7 December 2026). Downloaded 2026-12-12 from https://media.githubusercontent.com/media/metmuseum/openaccess/master/MetObjects.csv with User-Agent `datahub-commons-refresh/1.0`. 341,223,481 bytes, 503,588 records, SHA-256 `39e4ce0db5b4d8f4ac6200b58eb1291c8697bfde76f252aea2a9abbc56ff2f71` (matches the LFS pointer). Not kept here: it is over the 50 MB file limit and the Met keeps every version in its repository history.
+- Licence, quoted from the repository README: "To the extent possible under law, The Metropolitan Museum of Art has waived all copyright and related or neighboring rights to this dataset using Creative Commons Zero (https://creativecommons.org/publicdomain/zero/1.0/)." and "Please consider attributing or citing The Metropolitan Museum of Art's CC0 select datasets".
+- Rebuild: `python3 scripts/build.py MetObjects.csv` (checks the SHA-256 first).

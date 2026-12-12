@@ -1,0 +1,253 @@
+{
+  "name": "met-museum-collection",
+  "title": "The Met's Collection: Acquisitions by Year, Department and Works by Women",
+  "description": "What the Metropolitan Museum of Art in New York has acquired since 1870, from the 500,000 records of its open collection data. Of the works with a named artist or maker it acquired before 1970, about 3% were by women; since 1980, about 11%. Records acquired each year and decade, by department, with public-domain counts and works by women.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "Metropolitan Museum of Art collection data",
+    "Met open access",
+    "Met acquisitions by year",
+    "museum acquisitions women artists",
+    "share of works by women in museums",
+    "Met departments collection size",
+    "public domain art data",
+    "Met Museum CC0",
+    "museum collection statistics",
+    "art museum gender gap"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "The Met: \"To the extent possible under law, The Metropolitan Museum of Art has waived all copyright and related or neighboring rights to this dataset using Creative Commons Zero\" (openaccess README); the Met asks, without requiring it, to be cited",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Metropolitan Museum of Art, Open Access CSV (MetObjects.csv), github.com/metmuseum/openaccess",
+      "path": "https://github.com/metmuseum/openaccess"
+    },
+    {
+      "title": "The Met, Open Access README (CC0 statement)",
+      "path": "https://github.com/metmuseum/openaccess/blob/master/README.md"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/acquisitions-by-decade.csv",
+      "name": "acquisitions-by-decade",
+      "title": "Objects acquired by decade, with works by women",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "string",
+            "description": "Decade of accession, such as 1960s. The 1870s start in 1870, when the Met was founded; the 2020s run to early December 2026."
+          },
+          {
+            "name": "objects",
+            "type": "integer",
+            "description": "Records in the Met's open collection data acquired in this decade."
+          },
+          {
+            "name": "public_domain",
+            "type": "integer",
+            "description": "Of those, records the Met marks as public domain (images free under CC0 where the Met has them)."
+          },
+          {
+            "name": "with_artist",
+            "type": "integer",
+            "description": "Records with at least one named maker: someone listed in a making role (artist, designer, maker, photographer and so on), not a sitter, subject, patron, seller, publisher or former attribution, and not named only Unknown or Anonymous."
+          },
+          {
+            "name": "by_women",
+            "type": "integer",
+            "description": "Records with at least one named maker the Met marks as female. The Met marks only women, where it knows; men and unknown are blank."
+          },
+          {
+            "name": "by_women_pct",
+            "type": "number",
+            "description": "by_women as a percent of with_artist, 1 decimal."
+          }
+        ],
+        "primaryKey": [
+          "decade"
+        ]
+      }
+    },
+    {
+      "path": "data/acquisitions-by-year.csv",
+      "name": "acquisitions-by-year",
+      "title": "Objects acquired by year, with works by women",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Accession year, 1870 to 2026 (2026 is part-year, to 7 December)."
+          },
+          {
+            "name": "objects",
+            "type": "integer",
+            "description": "Records in the Met's open collection data acquired in this year."
+          },
+          {
+            "name": "public_domain",
+            "type": "integer",
+            "description": "Of those, records the Met marks as public domain (images free under CC0 where the Met has them)."
+          },
+          {
+            "name": "with_artist",
+            "type": "integer",
+            "description": "Records with at least one named maker: someone listed in a making role (artist, designer, maker, photographer and so on), not a sitter, subject, patron, seller, publisher or former attribution, and not named only Unknown or Anonymous."
+          },
+          {
+            "name": "by_women",
+            "type": "integer",
+            "description": "Records with at least one named maker the Met marks as female. The Met marks only women, where it knows; men and unknown are blank."
+          },
+          {
+            "name": "by_women_pct",
+            "type": "number",
+            "description": "by_women as a percent of with_artist, 1 decimal."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/acquisitions-by-department.csv",
+      "name": "acquisitions-by-department",
+      "title": "Objects acquired by department and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "department",
+            "type": "string",
+            "description": "Department as the Met's data names it (curatorial departments plus The Libraries); where the record sits today."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Accession year."
+          },
+          {
+            "name": "objects",
+            "type": "integer",
+            "description": "Objects the department holds that were acquired that year."
+          }
+        ],
+        "primaryKey": [
+          "department",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/departments.csv",
+      "name": "departments",
+      "title": "The Met's 19 departments in the data: size, public domain and works by women",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "department",
+            "type": "string",
+            "description": "Department as the Met's data names it (curatorial departments plus The Libraries); where the record sits today."
+          },
+          {
+            "name": "objects",
+            "type": "integer",
+            "description": "Objects in the department, all accession years."
+          },
+          {
+            "name": "public_domain",
+            "type": "integer",
+            "description": "Objects marked public domain."
+          },
+          {
+            "name": "public_domain_pct",
+            "type": "number",
+            "description": "public_domain as a percent of objects, 1 decimal."
+          },
+          {
+            "name": "with_artist",
+            "type": "integer",
+            "description": "Records with at least one named maker (see the yearly table)."
+          },
+          {
+            "name": "by_women",
+            "type": "integer",
+            "description": "Records with at least one named maker marked female."
+          },
+          {
+            "name": "by_women_pct",
+            "type": "number",
+            "description": "by_women as a percent of with_artist, 1 decimal."
+          },
+          {
+            "name": "highlights",
+            "type": "integer",
+            "description": "Objects the Met marks as highlights of its collection."
+          },
+          {
+            "name": "first_accession_year",
+            "type": "integer",
+            "description": "Earliest accession year among the department's objects."
+          },
+          {
+            "name": "no_accession_year",
+            "type": "integer",
+            "description": "Objects with no usable accession year (blank or after 2026), left out of the yearly tables."
+          }
+        ],
+        "primaryKey": [
+          "department"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "works-by-women",
+      "title": "Works by women: about 3% of the Met's named-artist acquisitions before 1970, 11% since 1980",
+      "description": "Share of records with a named artist or maker that have a woman among their makers, by decade of accession. No decade before the 1970s reached 6%; since 1980 it has been 7% to 15% a decade, rounded.",
+      "resourceName": "acquisitions-by-decade",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 56,
+        "marginBottom": 40,
+        "x": {
+          "label": "Decade acquired"
+        },
+        "y": {
+          "grid": true,
+          "label": "Works by women (% of works with a named artist)"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "decade",
+            "y": "by_women_pct",
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
