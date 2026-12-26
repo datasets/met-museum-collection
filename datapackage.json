@@ -233,7 +233,15 @@
         "marginLeft": 56,
         "marginBottom": 40,
         "x": {
-          "label": "Decade acquired"
+          "label": "Decade acquired",
+          "ticks": [
+            "1870s",
+            "1900s",
+            "1930s",
+            "1960s",
+            "1990s",
+            "2020s"
+          ]
         },
         "y": {
           "grid": true,
