@@ -226,36 +226,60 @@
       "name": "works-by-women",
       "title": "Works by women: about 3% of the Met's named-artist acquisitions before 1970, 11% since 1980",
       "description": "Share of records with a named artist or maker that have a woman among their makers, by decade of accession. No decade before the 1970s reached 6%; since 1980 it has been 7% to 15% a decade, rounded.",
-      "resourceName": "acquisitions-by-decade",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "height": 360,
-        "marginLeft": 56,
-        "marginBottom": 40,
-        "x": {
-          "label": "Decade acquired",
-          "ticks": [
-            "1870s",
-            "1900s",
-            "1930s",
-            "1960s",
-            "1990s",
-            "2020s"
-          ]
-        },
-        "y": {
-          "grid": true,
-          "label": "Works by women (% of works with a named artist)"
-        },
-        "marks": [
+        "width": "container",
+        "height": 340,
+        "transform": [
           {
-            "type": "barY",
-            "x": "decade",
-            "y": "by_women_pct",
-            "fill": "#111827"
+            "calculate": "toNumber(datum.by_women_pct)",
+            "as": "pct"
           }
-        ]
-      }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "decade",
+            "type": "ordinal",
+            "axis": {
+              "title": "Decade acquired",
+              "labelAngle": 0,
+              "values": [
+                "1870s",
+                "1900s",
+                "1930s",
+                "1960s",
+                "1990s",
+                "2020s"
+              ]
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "Works by women (%)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "decade",
+              "title": "Decade"
+            },
+            {
+              "field": "pct",
+              "title": "Works by women (%)",
+              "format": ".1f"
+            }
+          ]
+        }
+      },
+      "resources": [
+        "acquisitions-by-decade"
+      ]
     }
   ]
 }
