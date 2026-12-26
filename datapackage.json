@@ -225,7 +225,7 @@
     {
       "name": "works-by-women",
       "title": "Works by women: about 3% of the Met's named-artist acquisitions before 1970, 11% since 1980",
-      "description": "Share of records with a named artist or maker that have a woman among their makers, by decade of accession. No decade before the 1970s reached 6%; since 1980 it has been 7% to 15% a decade, rounded.",
+      "description": "Share of online collection records with a named artist or maker that have a woman marked among their makers, by decade of accession. No decade before the 1970s reached 6%; since 1980 it has been 7% to 15% a decade, rounded.",
       "specType": "vega-lite",
       "spec": {
         "width": "container",
